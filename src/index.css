@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Six+Caps&family=Inter:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-blue: #40a9ff;
+  --color-yellow: #feca57;
+  --color-pink: #ff9ff3;
+  --color-dark: #121212;
+  --color-light: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-blue)] text-white overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Six Caps', sans-serif;
+    text-transform: uppercase;
+    line-height: 0.85;
+    /* Condensed tight leading */
+  }
+}
+
+/* Hide scrollbar for immersive feel */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
