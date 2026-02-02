@@ -117,10 +117,22 @@ export const Projects = () => {
             </div>
 
             {/* END SECTION BUBBLE */}
-            <motion.div
-                style={{ scale: bubbleScale, opacity: bubbleOpacity }}
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[20vw] h-[20vw] bg-brand-blue rounded-full pointer-events-none z-0 origin-center"
-            />
+            {/* END SECTION BUBBLE TRANSITION */}
+            <div className="absolute bottom-0 left-0 w-full h-full pointer-events-none overflow-hidden z-20">
+                {[...Array(15)].map((_, i) => (
+                    <motion.div
+                        key={i}
+                        style={{
+                            scale: bubbleScale,
+                            opacity: bubbleOpacity,
+                            left: `${(i / 14) * 100}%`,
+                            bottom: i % 2 === 0 ? '-5%' : '-15%',
+                            x: '-50%'
+                        }}
+                        className="absolute w-[15vw] h-[15vw] rounded-full overflow-hidden origin-center bg-white"
+                    />
+                ))}
+            </div>
 
         </motion.section>
     );
