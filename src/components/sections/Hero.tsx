@@ -48,19 +48,11 @@ export const Hero = () => {
                         <DraggableCard
                             title="Flutter Dev"
                             description="Crafting smooth mobile experiences that feel premium."
-                            className="top-[15%] right-[25%] bg-white text-black z-20"
+                            className="top-[5%] right-[15%] bg-white text-black z-20"
                             rotation={-6}
                         />
 
-                        {/* ML Card - Bottom Right */}
-                        <DraggableCard
-                            title="ML Enthusiast"
-                            description="Training models to make smarter systems."
-                            className="bottom-[20%] right-[8%] bg-brand-dark text-white z-10"
-                            rotation={4}
-                        />
-
-                        {/* PHOTO CARD - Replacing "Frontend" - Middle Right */}
+                        {/* PHOTO CARD - Center Right */}
                         <motion.div
                             drag
                             dragConstraints={{ left: -100, right: 100, top: -100, bottom: 100 }}
@@ -69,13 +61,13 @@ export const Hero = () => {
                             initial={{ rotate: -3, opacity: 0, x: 50 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.8 }}
-                            className="absolute top-[40%] right-[28%] w-[300px] bg-white p-4 pb-12 shadow-2xl rotate-[-2deg] z-30 flex flex-col items-center"
+                            className="absolute top-[20%] right-[25%] w-[300px] bg-white p-4 pb-12 shadow-2xl rotate-[-3deg] z-30 flex flex-col items-center"
                         >
-                            <div className="w-full aspect-[3/4] overflow-hidden bg-gray-200 mb-4">
+                            <div className="w-full aspect-[3/4] overflow-hidden bg-gray-200 mb-4 pointer-events-none">
                                 <img
                                     src={profileImg}
                                     alt="Devashish Kaware"
-                                    className="w-full h-full object-cover pointer-events-none"
+                                    className="w-full h-full object-cover"
                                 />
                             </div>
                             <div className="w-full flex justify-between items-center px-2">
@@ -83,6 +75,14 @@ export const Hero = () => {
                                 <span className="font-body font-bold text-xs border border-black px-2 py-0.5 rounded-full">ME</span>
                             </div>
                         </motion.div>
+
+                        {/* ML Card - Bottom Right */}
+                        <DraggableCard
+                            title="ML Enthusiast"
+                            description="Training models to make smarter systems."
+                            className="top-[50%] right-[5%] bg-brand-dark text-white z-10"
+                            rotation={4}
+                        />
 
                     </div>
                 </div>

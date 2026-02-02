@@ -16,8 +16,8 @@ function App() {
       <About />
       <Journey />
       <Projects />
-      <CompetitiveProgramming />
       <Capabilities />
+      <CompetitiveProgramming />
       <Contact />
     </main>
   );

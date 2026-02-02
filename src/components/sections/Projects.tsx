@@ -9,17 +9,8 @@ const projects = [
         description: "Automated book issuance reducing tracking errors by 85%. Features OCR-based scanning.",
         link: "https://github.com/Devashish507/Smart_Library_Manager",
         color: "bg-[#40a9ff] text-white",
-        pos: "top-[5%] left-[5%]",
+        pos: "top-[45%] left-[2%]",
         rot: -5
-    },
-    {
-        title: "Mitra",
-        subtitle: "AI Farmer Assistant",
-        description: "Real-time mandi prices & AI recommendations. Reduced query time by 60%.",
-        link: "https://github.com/Devashish507/Agroneo_FlutterApp",
-        color: "bg-[#feca57] text-brand-dark",
-        pos: "top-[15%] right-[10%]",
-        rot: 3
     },
     {
         title: "Fake Review",
@@ -27,7 +18,7 @@ const projects = [
         description: "92% accuracy in classifying reviews using PyTorch & Transformers.",
         link: "https://github.com/Devashish507/Fake-Review-Detection-Chrome-Extention",
         color: "bg-[#ff9ff3] text-brand-dark",
-        pos: "top-[30%] left-[15%]",
+        pos: "top-[50%] left-[26%]",
         rot: 6
     },
     {
@@ -36,8 +27,17 @@ const projects = [
         description: "Identifying infrastructure gaps & enabling real-time monitoring.",
         link: "https://github.com/Devashish507/Gram_pragati_setu_finall",
         color: "bg-brand-dark text-white",
-        pos: "top-[45%] right-[15%]",
+        pos: "top-[45%] left-[50%]",
         rot: -4
+    },
+    {
+        title: "Mitra",
+        subtitle: "AI Farmer Assistant",
+        description: "Real-time mandi prices & AI recommendations. Reduced query time by 60%.",
+        link: "https://github.com/Devashish507/Agroneo_FlutterApp",
+        color: "bg-[#feca57] text-brand-dark",
+        pos: "top-[50%] left-[74%]",
+        rot: 3
     }
 ];
 
@@ -70,13 +70,13 @@ export const Projects = () => {
         >
 
             {/* SCROLLING MARQUEE TEXT */}
-            <div className="absolute top-[5%] left-0 w-full overflow-hidden select-none opacity-20 pointer-events-none mix-blend-overlay">
+            <div className="absolute top-[5%] left-0 w-full overflow-hidden select-none opacity-40 pointer-events-none">
                 <motion.div
                     animate={{ x: [0, -2000] }}
                     transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
                     className="whitespace-nowrap"
                 >
-                    <h2 className="text-[25vh] font-condensed leading-[0.8] text-[#d35400]">
+                    <h2 className="text-[25vh] font-condensed leading-[0.8] text-[#d35400] opacity-80 decoration-transparent">
                         SELECTED PROJECTS • FEATURED WORK • SELECTED PROJECTS • FEATURED WORK •
                     </h2>
                 </motion.div>
