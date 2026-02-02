@@ -1,6 +1,6 @@
-
-import { DraggableCard } from '../ui/DraggableCard';
 import { motion } from 'framer-motion';
+import { DraggableCard } from '../ui/DraggableCard';
+import profileImg from '../../assets/profile.jpeg';
 
 export const Hero = () => {
     return (
@@ -26,8 +26,8 @@ export const Hero = () => {
                     </div>
                 </div>
 
-                {/* Massive Main Title */}
-                <div className="mt-12 md:mt-20">
+                {/* Massive Main Title - LEFT ALIGNED & CLEAR */}
+                <div className="mt-12 md:mt-20 max-w-[60vw]">
                     <motion.h1
                         initial={{ y: 100, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
@@ -39,36 +39,50 @@ export const Hero = () => {
                 </div>
 
                 {/* Big Date / Sidebar Info */}
-                <div className="absolute left-6 bottom-12 hidden md:block text-brand-pink mix-blend-difference">
-                    <p className="text-[12rem] font-condensed leading-[0.7]">2023</p>
-                    <p className="text-[12rem] font-condensed leading-[0.7]">2027</p>
-                </div>
 
-                {/* Draggable Cards "Playground" */}
+                {/* Draggable Cards "Playground" - RIGHT SIDE CLUSTER */}
                 <div className="absolute inset-0 z-20 pointer-events-none">
-                    {/* Enable pointer events for children only */}
                     <div className="w-full h-full relative pointer-events-auto">
 
+                        {/* Flutter Card - Top Right */}
                         <DraggableCard
                             title="Flutter Dev"
                             description="Crafting smooth mobile experiences that feel premium."
-                            className="top-[20%] right-[15%] bg-white text-black"
-                            rotation={5}
+                            className="top-[15%] right-[25%] bg-white text-black z-20"
+                            rotation={-6}
                         />
 
+                        {/* ML Card - Bottom Right */}
                         <DraggableCard
                             title="ML Enthusiast"
                             description="Training models to make smarter systems."
-                            className="bottom-[10%] right-[30%] bg-brand-dark text-white"
-                            rotation={-5}
+                            className="bottom-[20%] right-[8%] bg-brand-dark text-white z-10"
+                            rotation={4}
                         />
 
-                        <DraggableCard
-                            title="Frontend"
-                            description="Vue/React/GSAP interactions."
-                            className="bottom-[25%] left-[20%] bg-brand-pink text-black"
-                            rotation={2}
-                        />
+                        {/* PHOTO CARD - Replacing "Frontend" - Middle Right */}
+                        <motion.div
+                            drag
+                            dragConstraints={{ left: -100, right: 100, top: -100, bottom: 100 }}
+                            whileHover={{ scale: 1.05, zIndex: 50, cursor: 'grab' }}
+                            whileTap={{ scale: 0.95, cursor: 'grabbing' }}
+                            initial={{ rotate: -3, opacity: 0, x: 50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8 }}
+                            className="absolute top-[40%] right-[28%] w-[300px] bg-white p-4 pb-12 shadow-2xl rotate-[-2deg] z-30 flex flex-col items-center"
+                        >
+                            <div className="w-full aspect-[3/4] overflow-hidden bg-gray-200 mb-4">
+                                <img
+                                    src={profileImg}
+                                    alt="Devashish Kaware"
+                                    className="w-full h-full object-cover pointer-events-none"
+                                />
+                            </div>
+                            <div className="w-full flex justify-between items-center px-2">
+                                <span className="font-condensed text-4xl uppercase">DEVASHISH</span>
+                                <span className="font-body font-bold text-xs border border-black px-2 py-0.5 rounded-full">ME</span>
+                            </div>
+                        </motion.div>
 
                     </div>
                 </div>

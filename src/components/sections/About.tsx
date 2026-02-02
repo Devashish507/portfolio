@@ -57,7 +57,7 @@ export const About = () => {
                         <ul className="space-y-4 font-bold font-body text-lg uppercase tracking-wide">
                             <li className="flex items-center gap-4">
                                 <span className="w-4 h-4 bg-brand-blue rounded-full"></span>
-                                Software Intern @ Assent
+                                Software Engineering Intern @ Assent
                             </li>
                             <li className="flex items-center gap-4">
                                 <span className="w-4 h-4 bg-brand-pink rounded-full"></span>

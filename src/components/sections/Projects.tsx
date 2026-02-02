@@ -1,72 +1,127 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { DraggableCard } from '../ui/DraggableCard';
 
 const projects = [
     {
-        title: "PROJECT ONE",
-        category: "FLUTTER APP",
-        color: "bg-brand-blue",
-        text: "text-white"
+        title: "NextLib",
+        subtitle: "Smart Library System",
+        description: "Automated book issuance reducing tracking errors by 85%. Features OCR-based scanning.",
+        link: "https://github.com/Devashish507/Smart_Library_Manager",
+        color: "bg-[#40a9ff] text-white",
+        pos: "top-[5%] left-[5%]",
+        rot: -5
     },
     {
-        title: "PROJECT TWO",
-        category: "AI MODEL",
-        color: "bg-brand-pink",
-        text: "text-brand-dark"
+        title: "Mitra",
+        subtitle: "AI Farmer Assistant",
+        description: "Real-time mandi prices & AI recommendations. Reduced query time by 60%.",
+        link: "https://github.com/Devashish507/Agroneo_FlutterApp",
+        color: "bg-[#feca57] text-brand-dark",
+        pos: "top-[15%] right-[10%]",
+        rot: 3
     },
     {
-        title: "PROJECT THREE",
-        category: "WEB FOLIO",
-        color: "bg-brand-yellow",
-        text: "text-brand-dark"
+        title: "Fake Review",
+        subtitle: "BERT NLP Model",
+        description: "92% accuracy in classifying reviews using PyTorch & Transformers.",
+        link: "https://github.com/Devashish507/Fake-Review-Detection-Chrome-Extention",
+        color: "bg-[#ff9ff3] text-brand-dark",
+        pos: "top-[30%] left-[15%]",
+        rot: 6
+    },
+    {
+        title: "Gram Pragati",
+        subtitle: "Governance Platform",
+        description: "Identifying infrastructure gaps & enabling real-time monitoring.",
+        link: "https://github.com/Devashish507/Gram_pragati_setu_finall",
+        color: "bg-brand-dark text-white",
+        pos: "top-[45%] right-[15%]",
+        rot: -4
     }
 ];
 
 export const Projects = () => {
-    const targetRef = useRef(null);
+    const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
-        target: targetRef,
+        target: containerRef,
+        offset: ["start end", "end start"]
     });
 
-    const x = useTransform(scrollYProgress, [0, 1], ["1%", "-65%"]);
+    // Dynamic Background Color Transition "Bubbly Effect"
+    // Switches from Peach -> Blue -> Yellow
+    const backgroundColor = useTransform(
+        scrollYProgress,
+        [0.2, 0.5, 0.8],
+        ["#ffc09f", "#40a9ff", "#feca57"]
+    );
+
+    const smoothColor = useSpring(backgroundColor, { stiffness: 100, damping: 30 });
+
+    // Floating Bubble Scale
+    const bubbleScale = useTransform(scrollYProgress, [0.6, 0.9], [0, 20]);
+    const bubbleOpacity = useTransform(scrollYProgress, [0.6, 0.61], [0, 1]);
 
     return (
-        <section ref={targetRef} className="relative h-[300vh] bg-brand-dark">
-            <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+        <motion.section
+            ref={containerRef}
+            style={{ backgroundColor: smoothColor }}
+            className="relative min-h-[150vh] overflow-hidden font-body py-24 transition-colors duration-500"
+        >
 
-                <div className="absolute top-12 left-12 z-10">
-                    <h2 className="text-white text-6xl md:text-8xl font-condensed uppercase">
-                        Selected<br /><span className="text-brand-blue">Works</span>
+            {/* SCROLLING MARQUEE TEXT */}
+            <div className="absolute top-[5%] left-0 w-full overflow-hidden select-none opacity-20 pointer-events-none mix-blend-overlay">
+                <motion.div
+                    animate={{ x: [0, -2000] }}
+                    transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
+                    className="whitespace-nowrap"
+                >
+                    <h2 className="text-[25vh] font-condensed leading-[0.8] text-[#d35400]">
+                        SELECTED PROJECTS • FEATURED WORK • SELECTED PROJECTS • FEATURED WORK •
                     </h2>
-                </div>
-
-                <motion.div style={{ x }} className="flex gap-12 px-12 md:px-24">
-                    {projects.map((project, index) => (
-                        <div
-                            key={index}
-                            className={`relative h-[60vh] w-[80vw] md:w-[40vw] flex-shrink-0 ${project.color} ${project.text} border-4 border-white p-8 md:p-12 flex flex-col justify-between group hover:scale-[1.02] transition-transform duration-500`}
-                        >
-                            <div className="flex justify-between items-start">
-                                <span className="text-2xl font-bold font-body border-2 border-current px-3 py-1 rounded-full">0{index + 1}</span>
-                                <div className="w-12 h-12 bg-current rounded-full flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
-                                    <span className="text-2xl invert mix-blend-difference">↗</span>
-                                </div>
-                            </div>
-
-                            <div>
-                                <h3 className="text-6xl md:text-8xl font-condensed uppercase leading-none mb-4">{project.title}</h3>
-                                <p className="text-xl font-bold font-body uppercase tracking-widest opacity-80">{project.category}</p>
-                            </div>
-                        </div>
-                    ))}
-
-                    {/* CTA Card */}
-                    <div className="relative h-[60vh] w-[40vw] flex-shrink-0 bg-transparent border-4 border-white/20 p-12 flex items-center justify-center">
-                        <h3 className="text-white text-6xl font-condensed uppercase text-center opacity-50">More on<br />GitHub</h3>
-                    </div>
-
                 </motion.div>
             </div>
-        </section>
+
+            {/* FLOATING BUBBLES BACKGROUND */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <motion.div
+                    animate={{ y: [0, -100, 0], scale: [1, 1.2, 1] }}
+                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-[20%] left-[10%] w-[30vw] h-[30vw] rounded-full bg-white opacity-20 blur-3xl mix-blend-soft-light"
+                />
+                <motion.div
+                    animate={{ y: [0, 100, 0], scale: [1, 1.5, 1] }}
+                    transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute bottom-[20%] right-[10%] w-[40vw] h-[40vw] rounded-full bg-[#ff9ff3] opacity-30 blur-3xl mix-blend-multiply"
+                />
+            </div>
+
+            <div className="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center">
+
+                {/* PROJECTS PLAYGROUND */}
+                <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+                    <div className="w-full h-full absolute inset-0 pointer-events-auto">
+                        {projects.map((project, index) => (
+                            <DraggableCard
+                                key={index}
+                                title={project.title}
+                                description={project.description}
+                                link={project.link}
+                                rotation={project.rot}
+                                className={`${project.pos} ${project.color}`}
+                            />
+                        ))}
+                    </div>
+                </div>
+
+            </div>
+
+            {/* END SECTION BUBBLE */}
+            <motion.div
+                style={{ scale: bubbleScale, opacity: bubbleOpacity }}
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[20vw] h-[20vw] bg-brand-blue rounded-full pointer-events-none z-0 origin-center"
+            />
+
+        </motion.section>
     );
 };
