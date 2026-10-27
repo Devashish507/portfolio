@@ -1,70 +1,104 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { DraggableCard } from '../ui/DraggableCard';
-
-const cpProfiles = [
-    {
-        title: "LeetCode",
-        description: "Problem Solving & DSA",
-        link: "https://leetcode.com/u/dev_xs/",
-        color: "bg-[#ffa116] text-white", // LeetCode Orange
-        pos: "top-[25%] left-[5%]",
-        rot: -5
-    },
-    {
-        title: "CodeChef",
-        description: "Competitive Programming",
-        link: "https://www.codechef.com/users/charm_foxes_07",
-        color: "bg-[#5b4638] text-white", // CodeChef Brownish
-        pos: "top-[35%] left-[37%]",
-        rot: 3
-    },
-    {
-        title: "Codeforces",
-        description: "Contests & Ratings",
-        link: "https://codeforces.com/profile/ArashiNoKami_",
-        color: "bg-[#1f8dd6] text-white", // Codeforces Blue
-        pos: "top-[25%] right-[5%]",
-        rot: -4
-    }
-];
+import { motion } from 'framer-motion';
+import { cpProfiles } from '../../data/content';
+import { ArrowUpRight } from 'lucide-react';
 
 export const CompetitiveProgramming = () => {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start end", "end start"]
-    });
+  return (
+    <section
+      className="relative w-full overflow-hidden section-pad"
+      style={{ background: 'var(--ink)' }}
+      aria-label="Competitive programming profiles"
+    >
+      {/* Marquee background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none flex items-center opacity-5">
+        <div className="marquee-inner">
+          {Array(4).fill('COMPETITIVE PROGRAMMING • DSA • ALGORITHMS • ').map((t, i) => (
+            <span key={i} className="font-display text-cream whitespace-nowrap text-6xl uppercase mr-8">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
 
-    const xMove = useTransform(scrollYProgress, [0, 1], [0, -100]);
+      <div className="relative z-10 container mx-auto px-6 md:px-12 lg:px-20">
+        {/* Label */}
+        <div className="mb-12 flex items-center gap-4">
+          <span className="font-mono text-tomato" style={{ fontSize: 'var(--step--1)' }}>
+            — /
+          </span>
+          <span className="font-mono text-cream/40 uppercase tracking-widest" style={{ fontSize: 'var(--step--2)' }}>
+            Competitive Programming
+          </span>
+          <div className="flex-1 h-px bg-cream/10" />
+        </div>
 
-    return (
-        <section ref={containerRef} className="relative min-h-[120vh] bg-[#a29bfe] overflow-hidden font-body py-24 flex items-center justify-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="font-display text-cream uppercase mb-12"
+          style={{ fontSize: 'clamp(3rem, 6vw, 8rem)', lineHeight: 0.85 }}
+        >
+          Code &<br /><span style={{ color: 'var(--chartreuse)' }}>Compete</span>
+        </motion.h2>
 
-            {/* Background Title - with Parallax */}
-            <div className="absolute top-1/2 left-0 w-full pointer-events-none -translate-y-1/2 opacity-30 mix-blend-overlay select-none">
-                <motion.h2
-                    style={{ x: xMove }}
-                    className="text-[25vw] font-condensed leading-none text-white whitespace-nowrap text-center"
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {cpProfiles.map((profile, i) => (
+            <motion.a
+              key={profile.title}
+              href={profile.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.7 }}
+              whileHover={{ y: -6 }}
+              className="group block p-8 relative overflow-hidden"
+              style={{
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.08)',
+              }}
+              aria-label={`${profile.title} — ${profile.description}`}
+            >
+              {/* Chartreuse edge on hover */}
+              <div
+                className="absolute bottom-0 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-500"
+                style={{ background: 'var(--chartreuse)' }}
+              />
+
+              <div className="flex justify-between items-start mb-6">
+                <span
+                  className="font-mono text-xs text-cream/30 uppercase tracking-widest"
+                  style={{ fontSize: 'var(--step--2)' }}
                 >
-                    COMPETITIVE PROGRAMMING
-                </motion.h2>
-            </div>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileHover={{ opacity: 1 }}
+                  className="text-chartreuse"
+                >
+                  <ArrowUpRight size={20} />
+                </motion.div>
+              </div>
 
-            {/* Cards Container */}
-            <div className="relative w-full max-w-7xl h-[600px] z-10">
-                {cpProfiles.map((profile, index) => (
-                    <DraggableCard
-                        key={`cp-${index}`}
-                        title={profile.title}
-                        description={profile.description}
-                        link={profile.link}
-                        rotation={profile.rot}
-                        className={`${profile.pos} ${profile.color}`}
-                    />
-                ))}
-            </div>
-
-        </section>
-    );
+              <h3
+                className="font-display text-cream uppercase mb-2"
+                style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', lineHeight: 0.85 }}
+              >
+                {profile.title}
+              </h3>
+              <p
+                className="font-mono text-cream/40 uppercase tracking-widest"
+                style={{ fontSize: 'var(--step--2)' }}
+              >
+                {profile.description}
+              </p>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };

@@ -1,38 +1,247 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Six+Caps&family=Inter:wght@400;600&display=swap');
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/700.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─── CSS Custom Properties ─────────────────────────────────────────────── */
 :root {
-  --color-blue: #40a9ff;
-  --color-yellow: #feca57;
-  --color-pink: #ff9ff3;
-  --color-dark: #121212;
-  --color-light: #ffffff;
+  /* Palette */
+  --lavender:       #B7A3FF;
+  --lavender-light: #E3DBFF;
+  --chartreuse:     #C8FF2E;
+  --tomato:         #FF4A2E;
+  --ink:            #130F1F;
+  --cream:          #F6F2FF;
+
+  /* Typography scale (fluid) */
+  --step--2: clamp(0.7rem,  0.7rem + 0.1vw, 0.8rem);
+  --step--1: clamp(0.85rem, 0.85rem + 0.2vw, 1rem);
+  --step-0:  clamp(1rem,    1rem + 0.3vw,    1.1rem);
+  --step-1:  clamp(1.2rem,  1.2rem + 0.4vw,  1.5rem);
+  --step-2:  clamp(1.5rem,  1.5rem + 1vw,    2.5rem);
+  --step-3:  clamp(2rem,    2rem + 2vw,       4rem);
+  --step-4:  clamp(3rem,    3rem + 4vw,       7rem);
+  --step-5:  clamp(4rem,    4rem + 7vw,       12rem);
+  --step-6:  clamp(5rem,    5rem + 12vw,      20rem);
+
+  /* Spacing */
+  --section-pad: clamp(4rem, 8vw, 10rem);
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
 }
 
+/* ─── Base ──────────────────────────────────────────────────────────────── */
 @layer base {
-  body {
-    @apply bg-[var(--color-blue)] text-white overflow-x-hidden;
-    font-family: 'Inter', sans-serif;
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: 'Six Caps', sans-serif;
-    text-transform: uppercase;
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--lavender);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--step-0);
+    overflow-x: hidden;
+    cursor: none; /* Custom cursor replaces it */
+  }
+
+  /* Restore cursor for touch/mobile */
+  @media (hover: none) {
+    body { cursor: auto; }
+  }
+
+  /* Focus rings — chartreuse on ink, ink on light */
+  :focus-visible {
+    outline: 3px solid var(--chartreuse);
+    outline-offset: 3px;
+  }
+
+  /* Scrollbar hidden for immersive feel */
+  ::-webkit-scrollbar { width: 0; background: transparent; }
+
+  /* Selection */
+  ::selection {
+    background: var(--chartreuse);
+    color: var(--ink);
+  }
+
+  /* Display headings */
+  .font-display {
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-variation-settings: 'wdth' 125, 'opsz' 12;
     line-height: 0.85;
-    /* Condensed tight leading */
+    letter-spacing: -0.02em;
+  }
+
+  /* Mono labels */
+  .font-mono-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 }
 
-/* Hide scrollbar for immersive feel */
-::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;
+/* ─── Utilities ─────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-fluid-xs  { font-size: var(--step--2); }
+  .text-fluid-sm  { font-size: var(--step--1); }
+  .text-fluid-md  { font-size: var(--step-0); }
+  .text-fluid-lg  { font-size: var(--step-1); }
+  .text-fluid-xl  { font-size: var(--step-2); }
+  .text-fluid-2xl { font-size: var(--step-3); }
+  .text-fluid-3xl { font-size: var(--step-4); }
+  .text-fluid-4xl { font-size: var(--step-5); }
+  .text-fluid-5xl { font-size: var(--step-6); }
+
+  .section-pad { padding-top: var(--section-pad); padding-bottom: var(--section-pad); }
+
+  /* Glass effect */
+  .glass {
+    background: rgba(183, 163, 255, 0.12);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid rgba(183, 163, 255, 0.25);
+  }
+
+  .glass-dark {
+    background: rgba(19, 15, 31, 0.6);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Chartreuse glow */
+  .glow-chartreuse {
+    box-shadow: 0 0 30px rgba(200, 255, 46, 0.4), 0 0 60px rgba(200, 255, 46, 0.15);
+  }
+
+  /* Tomato glow */
+  .glow-tomato {
+    box-shadow: 0 0 30px rgba(255, 74, 46, 0.4), 0 0 60px rgba(255, 74, 46, 0.15);
+  }
+
+  /* Neo-brutalist border */
+  .neo-border {
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .neo-border-light {
+    border: 2px solid var(--lavender-light);
+    box-shadow: 4px 4px 0 var(--lavender-light);
+  }
+
+  /* Section number label */
+  .section-label::before {
+    content: attr(data-num) ' /';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Marquee animation */
+  .marquee-inner {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Prefers-reduced-motion: kill all animations */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-inner { animation: none; }
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── Component styles ──────────────────────────────────────────────────── */
+@layer components {
+  /* Pill nav */
+  .nav-pill {
+    @apply glass rounded-full px-6 py-3 flex items-center gap-6;
+  }
+
+  /* CTA button */
+  .btn-chartreuse {
+    background: var(--chartreuse);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: var(--step--1);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.75em 1.5em;
+    border: 2px solid var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    transition: transform 0.15s var(--ease-out-expo), box-shadow 0.15s var(--ease-out-expo);
+  }
+
+  .btn-chartreuse:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .btn-chartreuse:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  /* Tomato badge */
+  .badge-tomato {
+    background: var(--tomato);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--step--2);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+  }
+
+  /* Scroll cue */
+  .scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
 }

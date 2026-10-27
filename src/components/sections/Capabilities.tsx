@@ -1,90 +1,129 @@
-import { useRef } from 'react';
 import { motion } from 'framer-motion';
+import { allSkills, skills } from '../../data/content';
 
-const skills = [
-    // Languages
-    { name: "Python", color: "bg-[#3776ab] text-white", size: "w-32 h-32" },
-    { name: "Java", color: "bg-[#5382a1] text-white", size: "w-28 h-28" },
-    { name: "JavaScript", color: "bg-[#f7df1e] text-black", size: "w-36 h-36" },
-    { name: "Dart", color: "bg-[#0175c2] text-white", size: "w-24 h-24" },
-    { name: "HTML", color: "bg-[#e34f26] text-white", size: "w-28 h-28" },
-    { name: "CSS", color: "bg-[#1572b6] text-white", size: "w-28 h-28" },
-
-    // Frameworks
-    { name: "Flutter", color: "bg-[#02569b] text-white", size: "w-40 h-40" },
-    { name: "Express.js", color: "bg-[#000000] text-white", size: "w-32 h-32" },
-    { name: "Node.js", color: "bg-[#339933] text-white", size: "w-36 h-36" },
-
-    // Databases
-    { name: "Firebase", color: "bg-[#ffca28] text-black", size: "w-32 h-32" },
-    { name: "MongoDB", color: "bg-[#47a248] text-white", size: "w-32 h-32" },
-    { name: "MySQL", color: "bg-[#4479a1] text-white", size: "w-28 h-28" },
-
-    // AI & Tools
-    { name: "Scikit-learn", color: "bg-[#f7931e] text-white", size: "w-36 h-36" },
-    { name: "OpenCV", color: "bg-[#5c3ee8] text-white", size: "w-28 h-28" },
-    { name: "n8n", color: "bg-[#ff6584] text-white", size: "w-24 h-24" },
-    { name: "GitHub", color: "bg-[#181717] text-white", size: "w-28 h-28" },
-    { name: "Postman", color: "bg-[#ff6c37] text-white", size: "w-28 h-28" },
-    { name: "Antigravity", color: "bg-brand-blue text-white", size: "w-32 h-32" },
-];
-
-export const Capabilities = () => {
-    const containerRef = useRef(null);
-
-    return (
-        <section ref={containerRef} className="relative min-h-screen bg-white overflow-hidden font-body py-24">
-
-            {/* SECTION TITLE */}
-            <h2 className="absolute top-10 left-10 text-[12vw] font-condensed leading-none text-brand-dark opacity-10 pointer-events-none select-none">
-                CAPABILITIES
-            </h2>
-
-            <div className="container mx-auto px-6 h-full relative z-10 flex flex-col items-center justify-center min-h-[80vh]">
-                <p className="mb-12 text-center text-xl font-bold opacity-50 uppercase tracking-widest">
-                    Drag the bubbles / Explore the Stack
-                </p>
-
-                {/* BUBBLES CONTAINER */}
-                <div className="relative w-full h-[600px] md:h-[800px] border-4 border-dashed border-gray-200 rounded-[3rem] overflow-hidden bg-gray-50/50">
-                    {skills.map((skill, index) => (
-                        <DraggableBubble key={index} skill={skill} index={index} />
-                    ))}
-                </div>
-            </div>
-
-        </section>
-    );
+const ACCENT_BG: Record<string, string> = {
+  chartreuse: 'var(--chartreuse)',
+  tomato:     'var(--tomato)',
+  lavender:   'var(--lavender)',
 };
 
-const DraggableBubble = ({ skill, index }: { skill: any, index: number }) => {
-    // Random initial positions for "scattered" feel
-    const randomTop = Math.floor(Math.random() * 70) + "%";
-    const randomLeft = Math.floor(Math.random() * 80) + "%";
-    const randomDelay = Math.random() * 2;
+function SkillPill({
+  name,
+  accent,
+  delay,
+}: {
+  name: string;
+  accent: string;
+  delay: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30, scale: 0.9 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ delay, duration: 0.5 }}
+      whileHover={{ scale: 1.05, y: -3 }}
+      className="inline-flex items-center px-4 py-2 rounded-full font-mono font-bold uppercase tracking-widest cursor-default select-none"
+      style={{
+        background: ACCENT_BG[accent] ?? 'var(--lavender)',
+        color: 'var(--ink)',
+        fontSize: 'var(--step--1)',
+        border: '1.5px solid var(--ink)',
+      }}
+    >
+      {name}
+    </motion.div>
+  );
+}
 
-    return (
-        <motion.div
-            drag
-            dragConstraints={{ left: -50, right: 300, top: -50, bottom: 300 }}
-            whileHover={{ scale: 1.1, cursor: "grab", zIndex: 50 }}
-            whileTap={{ scale: 0.95, cursor: "grabbing" }}
-            initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
-            whileInView={{
-                opacity: 1,
-                scale: 1,
-                y: [0, -20, 0], // Floating animation
-                transition: {
-                    opacity: { duration: 0.5, delay: index * 0.05 },
-                    scale: { duration: 0.5, delay: index * 0.05 },
-                    y: { repeat: Infinity, duration: 3 + Math.random() * 2, ease: "easeInOut", delay: randomDelay }
-                }
-            }}
-            viewport={{ once: true }}
-            className={`absolute ${skill.size} ${skill.color} rounded-full flex items-center justify-center shadow-xl font-condensed text-xl md:text-2xl tracking-wide uppercase text-center p-2 select-none z-10`}
-            style={{ top: randomTop, left: randomLeft }}
+export const Capabilities = () => {
+  return (
+    <section
+      id="skills"
+      className="relative min-h-screen w-full overflow-hidden section-pad"
+      style={{ background: 'var(--lavender-light)' }}
+      aria-label="Skills section"
+    >
+      {/* Background number */}
+      <div
+        className="absolute top-8 right-8 font-mono text-ink/5 pointer-events-none select-none"
+        style={{ fontSize: 'clamp(8rem, 20vw, 24rem)', lineHeight: 1 }}
+      >
+        02
+      </div>
+
+      <div className="relative z-10 container mx-auto px-6 md:px-12 lg:px-20">
+        {/* Section label */}
+        <div className="mb-16 flex items-center gap-4">
+          <span className="font-mono text-tomato" style={{ fontSize: 'var(--step--1)' }}>
+            02 /
+          </span>
+          <span className="font-mono text-ink/40 uppercase tracking-widest" style={{ fontSize: 'var(--step--2)' }}>
+            Skills & Capabilities
+          </span>
+          <div className="flex-1 h-px bg-ink/10" />
+        </div>
+
+        {/* Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="font-display text-ink uppercase mb-16"
+          style={{ fontSize: 'clamp(3rem, 7vw, 9rem)', lineHeight: 0.85 }}
         >
-            {skill.name}
-        </motion.div>
-    );
+          The Stack
+        </motion.h2>
+
+        {/* Skill categories */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-20">
+          {[
+            { title: 'Core',           items: skills.core,       accent: 'tomato'     },
+            { title: 'Web & Backend',  items: skills.webBackend, accent: 'chartreuse' },
+            { title: 'DevOps & Tools', items: skills.devops,     accent: 'lavender'   },
+          ].map((cat, ci) => (
+            <motion.div
+              key={cat.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: ci * 0.1, duration: 0.7 }}
+            >
+              <h3
+                className="font-mono text-ink/50 uppercase tracking-widest mb-6"
+                style={{ fontSize: 'var(--step--2)' }}
+              >
+                — {cat.title}
+              </h3>
+              <ul className="space-y-2">
+                {cat.items.map((item) => (
+                  <li key={item} className="font-display text-ink text-2xl uppercase font-bold">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* All skills as pills */}
+        <div>
+          <p className="font-mono text-ink/40 uppercase tracking-widest mb-8" style={{ fontSize: 'var(--step--2)' }}>
+            — Full technology list
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {allSkills.map((skill, i) => (
+              <SkillPill
+                key={skill.name}
+                name={skill.name}
+                accent={skill.accent}
+                delay={i * 0.04}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };

@@ -1,99 +1,121 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowUpRight, FileText, Mail } from 'lucide-react';
+import { personal, social } from '../../data/content';
 
 export const Contact = () => {
-    return (
-        <footer className="relative bg-brand-pink text-brand-dark py-24 px-6 md:px-12 overflow-hidden">
+  return (
+    <footer
+      id="contact"
+      className="relative w-full overflow-hidden section-pad"
+      style={{ background: 'var(--chartreuse)' }}
+      aria-label="Contact section"
+    >
+      {/* ── Marquee background ─────────────────────────── */}
+      <div className="absolute top-0 left-0 w-full overflow-hidden pointer-events-none select-none h-24 flex items-center opacity-20">
+        <div className="marquee-inner">
+          {Array(4).fill("LET'S BUILD SOMETHING • LET'S TALK • ").map((t, i) => (
+            <span key={i} className="font-display text-ink whitespace-nowrap text-6xl uppercase mr-8">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
 
-            {/* Massive Marquee-like Text */}
-            <div className="absolute top-0 left-0 w-full overflow-hidden opacity-10 pointer-events-none select-none">
-                <motion.h2
-                    animate={{ x: [0, -1000] }}
-                    transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-                    className="text-[15vw] font-condensed whitespace-nowrap leading-none"
-                >
-                    LET'S TALK LET'S TALK LET'S TALK LET'S TALK LET'S TALK
-                </motion.h2>
-            </div>
+      {/* ── Section label ───────────────────────────────── */}
+      <div className="relative z-10 container mx-auto px-6 md:px-12 lg:px-20">
+        <div className="mb-12 flex items-center gap-4">
+          <span className="font-mono text-ink/50" style={{ fontSize: 'var(--step--1)' }}>
+            05 /
+          </span>
+          <span className="font-mono text-ink/40 uppercase tracking-widest" style={{ fontSize: 'var(--step--2)' }}>
+            Contact
+          </span>
+          <div className="flex-1 h-px bg-ink/10" />
+        </div>
 
-            <div className="relative z-10 flex flex-col md:flex-row justify-between items-end min-h-[50vh]">
+        {/* ── Main headline ───────────────────────────────── */}
+        <motion.h2
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-ink uppercase leading-[0.82] mb-16"
+          style={{ fontSize: 'clamp(4rem, 12vw, 18rem)' }}
+        >
+          Let's<br />Build<br />Something
+        </motion.h2>
 
-                <div className="mb-12 md:mb-0 flex flex-col items-start gap-8">
-                    <h3 className="text-6xl md:text-8xl font-condensed uppercase leading-[0.8]">
-                        Have an<br />Idea?
-                    </h3>
+        {/* ── CTAs ─────────────────────────────────────────── */}
+        <div className="flex flex-wrap gap-6 mb-20">
+          <motion.a
+            href={`mailto:${personal.email}`}
+            whileHover={{ x: -4, y: -4 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            className="inline-flex items-center gap-3 px-8 py-4 font-mono font-bold uppercase tracking-widest text-sm"
+            style={{
+              background: 'var(--ink)',
+              color: 'var(--cream)',
+              border: '2px solid var(--ink)',
+              boxShadow: '6px 6px 0 var(--ink)',
+            }}
+            aria-label="Send email to Devashish"
+          >
+            <Mail size={16} />
+            Email Me
+          </motion.a>
 
-                    <div className="flex flex-col sm:flex-row gap-6">
-                        <a
-                            href="mailto:devashish.kaware@example.com"
-                            className="group inline-flex items-center gap-4 text-2xl font-bold font-body uppercase border-b-4 border-black pb-2 hover:text-white hover:border-white transition-colors"
-                        >
-                            <span>Start a Project</span>
-                            <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                        </a>
+          <motion.a
+            href={personal.cvLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ x: -4, y: -4 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            className="inline-flex items-center gap-3 px-8 py-4 font-mono font-bold uppercase tracking-widest text-sm"
+            style={{
+              background: 'transparent',
+              color: 'var(--ink)',
+              border: '2px solid var(--ink)',
+              boxShadow: '6px 6px 0 var(--ink)',
+            }}
+            aria-label="Download Devashish's CV"
+          >
+            <FileText size={16} />
+            Download CV
+          </motion.a>
+        </div>
 
-                        <a
-                            href="https://drive.google.com/file/d/1MBFpq_7xRJ8x4M_mRervdcGE46WR-19h/view?usp=drive_link"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-4 text-2xl font-bold font-body uppercase border-b-4 border-black pb-2 hover:text-white hover:border-white transition-colors"
-                        >
-                            <span>Download CV</span>
-                            <FileText className="group-hover:-translate-y-1 transition-transform" />
-                        </a>
-                    </div>
-                </div>
+        {/* ── Bottom row: social + copyright ──────────────── */}
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 pt-12 border-t-2 border-ink/20">
+          {/* Social links */}
+          <nav aria-label="Social links">
+            <ul className="flex flex-wrap gap-6">
+              {social.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 font-mono font-bold uppercase tracking-widest text-ink hover:opacity-60 transition-opacity"
+                    style={{ fontSize: 'var(--step--1)' }}
+                    aria-label={`${s.name} profile`}
+                  >
+                    {s.name}
+                    <ArrowUpRight
+                      size={14}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity -translate-y-0.5 group-hover:-translate-y-1 transition-transform"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-                <div className="text-right">
-                    <ul className="space-y-2 font-bold font-body text-lg uppercase mb-12">
-                        <li>
-                            <a
-                                href="https://www.linkedin.com/in/devashish-kaware-9400b0292/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-white transition-colors"
-                            >
-                                LinkedIn
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/Devashish507"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-white transition-colors"
-                            >
-                                GitHub
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://x.com/dev1low"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-white transition-colors"
-                            >
-                                Twitter
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://www.instagram.com/debo_507/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-white transition-colors"
-                            >
-                                Instagram
-                            </a>
-                        </li>
-                    </ul>
-
-                    <p className="font-condensed text-4xl uppercase opacity-50">
-                        © 2026 Devashish Kaware
-                    </p>
-                </div>
-
-            </div>
-        </footer>
-    );
+          {/* Copyright */}
+          <p className="font-mono text-ink/50 uppercase tracking-widest" style={{ fontSize: 'var(--step--2)' }}>
+            © 2026 Devashish Kaware
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 };

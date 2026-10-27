@@ -1,93 +1,239 @@
 import { motion } from 'framer-motion';
-import { DraggableCard } from '../ui/DraggableCard';
+import { ArrowDown } from 'lucide-react';
+import { personal, social } from '../../data/content';
 import profileImg from '../../assets/profile.jpeg';
 
+// Framer Motion requires bezier as a tuple [number,number,number,number]
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const letterVariants = {
+  hidden: { y: 120, opacity: 0 },
+  visible: (i: number) => ({
+    y: 0,
+    opacity: 1,
+    transition: {
+      delay: i * 0.04,
+      duration: 0.9,
+      ease: EASE_OUT_EXPO,
+    },
+  }),
+};
+
+function SplitText({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={`inline-flex overflow-hidden ${className ?? ''}`}>
+      {text.split('').map((char, i) => (
+        <motion.span
+          key={i}
+          custom={i}
+          variants={letterVariants}
+          initial="hidden"
+          animate="visible"
+          className="inline-block"
+          style={{ whiteSpace: char === ' ' ? 'pre' : 'normal' }}
+        >
+          {char}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
 export const Hero = () => {
-    return (
-        <div className="relative min-h-screen w-full bg-brand-blue overflow-hidden flex flex-col">
-            {/* Background Split */}
-            <div className="absolute top-0 right-0 w-[40%] h-full bg-brand-yellow skew-x-[-12deg] origin-top transform translate-x-20"></div>
+  const scrollDown = () => {
+    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-            {/* Content Container */}
-            <div className="relative z-10 w-full h-full flex flex-col px-6 md:px-12 pt-24 pb-12">
+  return (
+    <section
+      className="relative min-h-screen w-full overflow-hidden flex flex-col"
+      style={{ background: 'var(--lavender)' }}
+      aria-label="Hero section"
+    >
+      {/* ── Background grid ─────────────────────────── */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(19,15,31,0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(19,15,31,0.06) 1px, transparent 1px)
+          `,
+          backgroundSize: '60px 60px',
+        }}
+      />
 
-                {/* Header Text */}
-                <div className="w-full flex justify-between items-start">
-                    <div>
-                        <h2 className="text-xl font-body font-bold tracking-widest mb-2">DEVASHISH KAWARE</h2>
-                        <div className="flex gap-2">
-                            <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
-                            <span className="text-xs font-bold uppercase">Open to work</span>
-                        </div>
-                    </div>
+      {/* ── Ink diagonal zone ───────────────────────── */}
+      <div
+        className="absolute top-0 right-0 w-[35%] h-full pointer-events-none"
+        style={{
+          background: 'var(--ink)',
+          clipPath: 'polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%)',
+        }}
+      />
 
-                    <div className="text-right hidden md:block">
-                        <h3 className="text-xl font-bold uppercase">Based in<br />India</h3>
-                    </div>
-                </div>
+      {/* ── Chartreuse stripe ───────────────────────── */}
+      <div
+        className="absolute top-0 right-0 w-[35%] h-full pointer-events-none"
+        style={{
+          background: 'var(--chartreuse)',
+          clipPath: 'polygon(28% 0%, 30% 0%, 2% 100%, 0% 100%)',
+        }}
+      />
 
-                {/* Massive Main Title - LEFT ALIGNED & CLEAR */}
-                <div className="mt-12 md:mt-20 max-w-[60vw]">
-                    <motion.h1
-                        initial={{ y: 100, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 1, ease: 'circOut' }}
-                        className="text-[12rem] md:text-[18rem] leading-[0.8] font-condensed uppercase mix-blend-overlay opacity-90 select-none pointer-events-none"
-                    >
-                        FOLIO OF<br />DEVASHISH
-                    </motion.h1>
-                </div>
+      {/* ── Content ─────────────────────────────────── */}
+      <div className="relative z-10 flex flex-col h-full min-h-screen px-6 md:px-12 lg:px-20 pt-24 pb-12">
 
-                {/* Big Date / Sidebar Info */}
+        {/* Status badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="flex items-center gap-3 mb-auto"
+        >
+          <span className="badge-tomato">{personal.status}</span>
+          <span className="font-mono text-xs text-ink/50 uppercase tracking-widest">
+            {personal.location}
+          </span>
+        </motion.div>
 
-                {/* Draggable Cards "Playground" - RIGHT SIDE CLUSTER */}
-                <div className="absolute inset-0 z-20 pointer-events-none">
-                    <div className="w-full h-full relative pointer-events-auto">
-
-                        {/* Flutter Card - Top Right */}
-                        <DraggableCard
-                            title="Flutter Dev"
-                            description="Crafting smooth mobile experiences that feel premium."
-                            className="top-[5%] right-[15%] bg-white text-black z-20"
-                            rotation={-6}
-                        />
-
-                        {/* PHOTO CARD - Center Right */}
-                        <motion.div
-                            drag
-                            dragConstraints={{ left: -100, right: 100, top: -100, bottom: 100 }}
-                            whileHover={{ scale: 1.05, zIndex: 50, cursor: 'grab' }}
-                            whileTap={{ scale: 0.95, cursor: 'grabbing' }}
-                            initial={{ rotate: -3, opacity: 0, x: 50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8 }}
-                            className="absolute top-[20%] right-[25%] w-[300px] bg-white p-4 pb-12 shadow-2xl rotate-[-3deg] z-30 flex flex-col items-center"
-                        >
-                            <div className="w-full aspect-[3/4] overflow-hidden bg-gray-200 mb-4 pointer-events-none">
-                                <img
-                                    src={profileImg}
-                                    alt="Devashish Kaware"
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                            <div className="w-full flex justify-between items-center px-2">
-                                <span className="font-condensed text-4xl uppercase">DEVASHISH</span>
-                                <span className="font-body font-bold text-xs border border-black px-2 py-0.5 rounded-full">ME</span>
-                            </div>
-                        </motion.div>
-
-                        {/* ML Card - Bottom Right */}
-                        <DraggableCard
-                            title="ML Enthusiast"
-                            description="Training models to make smarter systems."
-                            className="top-[50%] right-[5%] bg-brand-dark text-white z-10"
-                            rotation={4}
-                        />
-
-                    </div>
-                </div>
-
+        {/* Massive heading */}
+        <div className="mt-8 md:mt-0 flex-1 flex flex-col justify-center">
+          <h1
+            className="font-display text-ink uppercase leading-[0.8] select-none"
+            style={{ fontSize: 'clamp(5rem, 16vw, 22rem)' }}
+            aria-label="Devashish Kaware"
+          >
+            <div className="overflow-hidden">
+              <SplitText text="DEVASHISH" />
             </div>
+            <div className="overflow-hidden flex items-center">
+              <SplitText text="KAWARE" />
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 1.2, type: 'spring', stiffness: 400, damping: 20 }}
+                className="inline-block ml-4 w-[0.15em] h-[0.15em] rounded-full align-baseline"
+                style={{
+                  background: 'var(--tomato)',
+                  boxShadow: '0 0 30px var(--tomato)',
+                  marginBottom: '0.1em',
+                }}
+              />
+            </div>
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.8, ease: EASE_OUT_EXPO }}
+            className="mt-6 font-mono text-ink/60 max-w-md"
+            style={{ fontSize: 'var(--step-0)' }}
+          >
+            {personal.tagline} — {personal.currentRole}
+          </motion.p>
         </div>
-    );
+
+        {/* Bottom row */}
+        <div className="flex items-end justify-between mt-auto">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.1 }}
+            className="flex gap-4"
+          >
+            {social.slice(0, 2).map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-ink/50 uppercase tracking-widest hover:text-ink transition-colors"
+              >
+                {s.name}
+              </a>
+            ))}
+          </motion.div>
+
+          <motion.button
+            onClick={scrollDown}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5 }}
+            className="scroll-cue text-ink"
+            aria-label="Scroll to about section"
+          >
+            <ArrowDown size={16} />
+            <span>Scroll</span>
+          </motion.button>
+        </div>
+      </div>
+
+      {/* ── Photo card ──────────────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0, x: 60, rotate: 6 }}
+        animate={{ opacity: 1, x: 0, rotate: 3 }}
+        transition={{ delay: 0.6, duration: 1, ease: EASE_OUT_EXPO }}
+        drag
+        dragConstraints={{ left: -80, right: 80, top: -80, bottom: 80 }}
+        whileHover={{ scale: 1.04, rotate: 0, zIndex: 30 }}
+        whileTap={{ scale: 0.97 }}
+        data-cursor="drag"
+        className="absolute top-[15%] right-[5%] w-[220px] md:w-[280px] z-20 cursor-grab"
+        style={{ userSelect: 'none' }}
+      >
+        <div className="bg-cream p-3 pb-10 shadow-2xl" style={{ border: '2px solid var(--ink)' }}>
+          <div className="aspect-[3/4] overflow-hidden bg-lavender mb-3">
+            <img
+              src={profileImg}
+              alt="Devashish Kaware — creative developer"
+              className="w-full h-full object-cover pointer-events-none"
+            />
+          </div>
+          <div className="flex justify-between items-center px-1">
+            <span className="font-display text-ink text-2xl uppercase">DEVASHISH</span>
+            <span className="font-mono text-xs px-2 py-0.5 rounded-full border border-ink text-ink">
+              ME
+            </span>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* ── Role chips ──────────────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0, rotate: -8, y: 40 }}
+        animate={{ opacity: 1, rotate: -6, y: 0 }}
+        transition={{ delay: 0.9, duration: 0.8, ease: EASE_OUT_EXPO }}
+        drag
+        dragConstraints={{ left: -80, right: 80, top: -80, bottom: 80 }}
+        whileHover={{ scale: 1.06, zIndex: 30 }}
+        data-cursor="drag"
+        className="absolute top-[8%] right-[30%] z-20 cursor-grab"
+      >
+        <div
+          className="px-4 py-3 font-mono text-xs uppercase tracking-widest"
+          style={{ background: 'var(--chartreuse)', color: 'var(--ink)', border: '2px solid var(--ink)', boxShadow: '4px 4px 0 var(--ink)' }}
+        >
+          Flutter Dev
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, rotate: 6, y: 40 }}
+        animate={{ opacity: 1, rotate: 4, y: 0 }}
+        transition={{ delay: 1.0, duration: 0.8, ease: EASE_OUT_EXPO }}
+        drag
+        dragConstraints={{ left: -80, right: 80, top: -80, bottom: 80 }}
+        whileHover={{ scale: 1.06, zIndex: 30 }}
+        data-cursor="drag"
+        className="absolute bottom-[20%] right-[28%] z-20 cursor-grab"
+      >
+        <div
+          className="px-4 py-3 font-mono text-xs uppercase tracking-widest"
+          style={{ background: 'var(--tomato)', color: 'var(--ink)', border: '2px solid var(--ink)', boxShadow: '4px 4px 0 var(--ink)' }}
+        >
+          ML Enthusiast
+        </div>
+      </motion.div>
+    </section>
+  );
 };

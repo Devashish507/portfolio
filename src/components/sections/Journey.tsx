@@ -1,110 +1,149 @@
 import { useRef } from 'react';
-import { motion, useScroll } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { journeyItems } from '../../data/content';
 
-const journeyItems = [
-    {
-        year: "2008 - 2021",
-        title: "Holy Cross Convent",
-        role: "Student (1st - 10th)",
-        location: "Akola",
-        color: "text-brand-blue"
-    },
-    {
-        year: "2021 - 2023",
-        title: "Dawale Jr College",
-        role: "Student (11th - 12th)",
-        location: "Akola",
-        color: "text-brand-yellow"
-    },
-    {
-        year: "2023 - Present",
-        title: "PCCOE Pune",
-        role: "B.Tech Student",
-        location: "Pune",
-        color: "text-brand-pink"
-    },
-    {
-        year: "2025 - Present",
-        title: "Assent Inc.",
-        role: "Engineering Intern",
-        location: "Pune",
-        color: "text-brand-blue" // Cycling back color
-    }
-];
+const TYPE_COLOR = {
+  education: 'var(--chartreuse)',
+  experience: 'var(--tomato)',
+};
 
 export const Journey = () => {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start center", "end center"]
-    });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start center', 'end center'],
+  });
 
-    return (
-        <section ref={containerRef} className="relative min-h-screen bg-brand-dark py-24 text-white overflow-hidden">
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
-            {/* BACKGROUND ELEMENTS */}
-            <h2 className="absolute top-10 right-10 text-[10vw] font-condensed leading-none opacity-5 pointer-events-none">
-                THE PATH
-            </h2>
+  return (
+    <section
+      id="journey"
+      ref={containerRef}
+      className="relative min-h-screen w-full overflow-hidden section-pad"
+      style={{ background: 'var(--lavender)' }}
+      aria-label="Journey and experience section"
+    >
+      {/* Background number */}
+      <div
+        className="absolute top-8 right-8 font-mono text-ink/5 pointer-events-none select-none"
+        style={{ fontSize: 'clamp(8rem, 20vw, 24rem)', lineHeight: 1 }}
+      >
+        04
+      </div>
 
-            <div className="container mx-auto px-6 relative z-10 flex flex-col md:flex-row gap-12">
+      <div className="relative z-10 container mx-auto px-6 md:px-12 lg:px-20">
+        {/* Section label */}
+        <div className="mb-16 flex items-center gap-4">
+          <span className="font-mono text-ink" style={{ fontSize: 'var(--step--1)' }}>
+            04 /
+          </span>
+          <span className="font-mono text-ink/40 uppercase tracking-widest" style={{ fontSize: 'var(--step--2)' }}>
+            Experience & Education
+          </span>
+          <div className="flex-1 h-px bg-ink/10" />
+        </div>
 
-                {/* Left Side: Sticky Title */}
-                <div className="md:w-1/3 md:sticky md:top-24 h-fit">
-                    <motion.h2
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        className="text-6xl md:text-8xl font-condensed uppercase leading-none mb-4"
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-20">
+          {/* Left sticky title */}
+          <div className="lg:sticky lg:top-24 h-fit">
+            <motion.h2
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-ink uppercase leading-[0.85]"
+              style={{ fontSize: 'clamp(3rem, 6vw, 8rem)' }}
+            >
+              My<br />
+              <span style={{ color: 'var(--tomato)' }}>Journey</span>
+            </motion.h2>
+            <p className="font-mono text-ink/50 mt-6 max-w-xs leading-relaxed" style={{ fontSize: 'var(--step--1)' }}>
+              From early school days to professional engineering — a continuous cycle of learning and building.
+            </p>
+          </div>
+
+          {/* Timeline */}
+          <div className="lg:col-span-2 relative pl-8 md:pl-12">
+            {/* Track */}
+            <div
+              className="absolute top-0 left-0 w-0.5 h-full"
+              style={{ background: 'rgba(19,15,31,0.1)' }}
+            />
+            {/* Progress line */}
+            <motion.div
+              className="absolute top-0 left-0 w-0.5 origin-top"
+              style={{
+                height: lineHeight,
+                background: 'var(--chartreuse)',
+                boxShadow: '0 0 8px var(--chartreuse)',
+              }}
+            />
+
+            <div className="space-y-20">
+              {journeyItems.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: '-100px' }}
+                  transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative"
+                >
+                  {/* Node */}
+                  <div
+                    className="absolute -left-[calc(2rem+1px)] md:-left-[calc(3rem+1px)] top-2 w-3 h-3 rounded-full z-10"
+                    style={{
+                      background: TYPE_COLOR[item.type as keyof typeof TYPE_COLOR],
+                      boxShadow: `0 0 0 3px var(--lavender), 0 0 0 5px ${TYPE_COLOR[item.type as keyof typeof TYPE_COLOR]}`,
+                    }}
+                  />
+
+                  {/* Year */}
+                  <span
+                    className="font-mono text-ink/40 uppercase tracking-widest block mb-2"
+                    style={{ fontSize: 'var(--step--2)' }}
+                  >
+                    {item.year}
+                  </span>
+
+                  {/* Title */}
+                  <h3
+                    className="font-display text-ink uppercase leading-[0.85] mb-2"
+                    style={{ fontSize: 'clamp(2rem, 5vw, 5rem)' }}
+                  >
+                    {item.title}
+                  </h3>
+
+                  {/* Role + location */}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span
+                      className="font-mono text-ink font-bold uppercase tracking-widest"
+                      style={{ fontSize: 'var(--step--1)' }}
                     >
-                        My<br /><span className="text-brand-yellow">Journey</span>
-                    </motion.h2>
-                    <p className="font-body opacity-60 text-lg max-w-xs">
-                        From early school days to professional engineering. A continuous cycle of learning and building.
-                    </p>
-                </div>
-
-                {/* Right Side: Timeline */}
-                <div className="md:w-2/3 relative pl-8 md:pl-16 border-l-4 border-white/10">
-
-                    {/* Animated Progress Line */}
-                    <motion.div
-                        style={{ scaleY: scrollYProgress }}
-                        className="absolute top-0 left-[-2px] w-[4px] h-full bg-brand-yellow origin-top"
-                    />
-
-                    <div className="space-y-24">
-                        {journeyItems.map((item, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, x: 50 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.6, delay: index * 0.1 }}
-                                className="relative"
-                            >
-                                {/* Node Dot */}
-                                <div className={`absolute top-2 -left-[calc(2rem-2px)] md:-left-[calc(4rem-2px)] w-4 h-4 rounded-full ${item.color.replace('text-', 'bg-')} outline outline-4 outline-brand-dark z-10`} />
-
-                                <span className={`font-condensed text-4xl opacity-50 block mb-2 ${item.color}`}>
-                                    {item.year}
-                                </span>
-
-                                <h3 className="text-4xl md:text-6xl font-condensed uppercase leading-none mb-2">
-                                    {item.title}
-                                </h3>
-
-                                <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 font-body font-bold text-sm tracking-widest uppercase">
-                                    <span>{item.role}</span>
-                                    <span className="hidden md:inline w-1 h-1 bg-white rounded-full"></span>
-                                    <span className="opacity-60">{item.location}</span>
-                                </div>
-
-                            </motion.div>
-                        ))}
-                    </div>
-
-                </div>
-
+                      {item.role}
+                    </span>
+                    <span className="w-1 h-1 rounded-full bg-ink/30" />
+                    <span className="font-mono text-ink/50 uppercase tracking-widest" style={{ fontSize: 'var(--step--1)' }}>
+                      {item.location}
+                    </span>
+                    {/* Type badge */}
+                    <span
+                      className="font-mono text-xs px-2 py-0.5 uppercase tracking-widest rounded-sm"
+                      style={{
+                        background: TYPE_COLOR[item.type as keyof typeof TYPE_COLOR],
+                        color: 'var(--ink)',
+                      }}
+                    >
+                      {item.type}
+                    </span>
+                  </div>
+                </motion.div>
+              ))}
             </div>
-        </section>
-    );
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
